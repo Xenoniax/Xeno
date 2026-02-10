@@ -19,7 +19,7 @@
             padding: 30px 40px;
             border-radius: 15px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            max-width: 400px;
+            max-width: 420px;
             width: 100%;
             text-align: center;
             position: relative;
@@ -32,8 +32,9 @@
 
         .buttons {
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 20px;
+            gap: 15px;
             margin-top: 20px;
         }
 
@@ -43,14 +44,15 @@
             font-size: 16px;
             cursor: pointer;
             border: none;
+            transition: transform 0.1s;
         }
 
-        #oui {
+        .oui {
             background: #2e7d32;
             color: white;
         }
 
-        #oui:hover {
+        .oui:hover {
             background: #1b5e20;
         }
 
@@ -58,6 +60,7 @@
             background: #c8e6c9;
             color: #2e7d32;
             position: absolute;
+            transition: opacity 0.4s ease;
         }
 
         #resultat {
@@ -76,9 +79,9 @@
         <h1>Veux-tu que je vienne te voir ?</h1>
 
         <div class="buttons">
-            <button id="oui" onclick="direOui()">Oui 💚</button>
-            <button id="oui" onclick="direOui()">Bien sûr 💚</button>
-            <button id="oui" onclick="direOui()">Avec plaisir ! 💚</button>
+            <button class="oui" onclick="direOui()">Oui 💚</button>
+            <button class="oui" onclick="direOui()">Bien sûr 💚</button>
+            <button class="oui" onclick="direOui()">Avec plaisir 💚</button>
             <button id="non">Non ❌</button>
         </div>
 
@@ -89,15 +92,23 @@
         const boutonNon = document.getElementById("non");
         const container = document.getElementById("container");
 
+        let opacity = 1;
+
         boutonNon.addEventListener("mouseover", () => {
+            // Déplacement aléatoire
             const maxX = container.clientWidth - boutonNon.offsetWidth;
             const maxY = container.clientHeight - boutonNon.offsetHeight;
 
-            const x = Math.random() * maxX;
-            const y = Math.random() * maxY;
+            boutonNon.style.left = Math.random() * maxX + "px";
+            boutonNon.style.top = Math.random() * maxY + "px";
 
-            boutonNon.style.left = x + "px";
-            boutonNon.style.top = y + "px";
+            // Disparition progressive
+            opacity -= 0.2;
+            if (opacity <= 0) {
+                boutonNon.style.display = "none";
+            } else {
+                boutonNon.style.opacity = opacity;
+            }
         });
 
         function direOui() {
